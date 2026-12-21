@@ -1,0 +1,19 @@
+name: 🔄 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: 🐍 Python
+    uses: foundation29org/shared-workflows/.github/workflows/python-ci.yml@5ed3178a172cc3226aac96b177583b9c9ef4e826 # v1.1.0
